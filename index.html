@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de IA con HTML5</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>Reconocimiento de Voz con IA</h1>
+  <p>Haz clic en el botón y habla. La IA reconocerá tu voz.</p>
+  <button onclick="iniciarReconocimiento()">Iniciar</button>
+  <div id="resultado">Esperando tu voz...</div>
+
+  <script>
+    function iniciarReconocimiento() {
+      // API nativa de reconocimiento de voz (IA)
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const reconocimiento = new SpeechRecognition();
+
+      reconocimiento.lang = "es-ES"; // Idioma: español
+      reconocimiento.interimResults = false;
+      reconocimiento.maxAlternatives = 1;
+
+      reconocimiento.start();
+
+      reconocimiento.onresult = function(event) {
+        const texto = event.results[0][0].transcript;
+        document.getElementById("resultado").innerText = "Lo que dijiste: " + texto;
+      };
+
+      reconocimiento.onerror = function(event) {
+        document.getElementById("resultado").innerText = "Error: " + event.error;
+      };
+    }
+  </script>
+</body>
+</html>
